@@ -1,0 +1,24 @@
+name: just_streaming_kit
+description: "Streaming for just_game_engine's big 3D levels: the editor's Build Streaming cuts a level into an always-loaded part and cells the game loads around the player, and a stats overlay of what is loaded."
+version: 0.1.0
+publish_to: none
+homepage: https://engine.justunknown.com/
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.47.1"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  just_game_engine: ^2.0.0
+  just_editor_core: ^0.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  just_graphics_engine: any
+
+flutter:
+  uses-material-design: true
