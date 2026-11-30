@@ -1,0 +1,52 @@
+{
+  "author": {
+    "name": "Just Unknown",
+    "url": "https://justunknown.com"
+  },
+  "category": "kits",
+  "description": "Streaming for just_game_engine's big 3D levels: the editor's Build Streaming cuts a level into an always-loaded part and cells the game loads around the player, and a stats overlay of what is loaded. In 3-D: on Windows, macOS, Linux, Android and iOS (3-D does not run on the web).",
+  "editor": {
+    "editorOnlyLibraries": [
+      "editor.dart",
+      "src/editor/",
+      "src/pubspec_assets.dart",
+      "src/streaming_builder.dart"
+    ],
+    "modules": [
+      {
+        "class": "StreamingModule",
+        "library": "package:just_streaming_kit/editor.dart",
+        "order": 21
+      }
+    ]
+  },
+  "id": "just_streaming_kit",
+  "kind": "kit",
+  "license": {
+    "file": "LICENSE",
+    "spdx": "BSD-3-Clause"
+  },
+  "name": "Streaming Kit",
+  "previews": [],
+  "requires": {
+    "just_game_engine": "^2.1.0",
+    "just_game_engine_editor": "^0.2.0"
+  },
+  "runtime": {
+    "setup": {
+      "file": "lib/game/game_boot.dart",
+      "snippet": "// After engine.initialize(): memory budgets for the platform, mip streaming on.\nStreamingKit.tune(engine);\n// What is loaded, shown with StreamingStatsLayer.visible.\nStreamingStatsLayer.install(engine);"
+    }
+  },
+  "schema": 1,
+  "stage": "beta",
+  "summary": "Big 3-D levels cut into cells the game loads around the player, within a memory budget.",
+  "tags": [
+    "3d",
+    "streaming",
+    "open world",
+    "performance",
+    "memory"
+  ],
+  "version": "0.1.0-beta.1"
+}
