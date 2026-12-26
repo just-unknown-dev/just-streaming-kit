@@ -88,16 +88,34 @@ abstract final class StreamingBuilder {
   static Future<void> write(StreamingCut cut, {required String scene, required String projectRoot}) async {
     final folder = Directory('$projectRoot/${StreamingBuild.directory}');
     await folder.create(recursive: true);
-    for (final f in folder.listSync().whereType<File>()) {
+    bool isCell(File f) {
       final name = f.uri.pathSegments.last;
-      if (name.startsWith('$scene.') && name.endsWith('.cell.json')) await f.delete();
+      return name.startsWith('$scene.') && name.endsWith('.cell.json');
     }
+
+    await _sideBySide(folder.listSync().whereType<File>().where(isCell), (f) => f.delete());
     const pretty = JsonEncoder.withIndent('  ');
     await File('$projectRoot/${StreamingBuild.worldPathFor(scene)}').writeAsString(pretty.convert(cut.world), flush: true);
     // Cells compact: they are read while the game runs.
-    for (final MapEntry(key: path, value: json) in cut.cells.entries) {
-      await File('$projectRoot/$path').writeAsString(jsonEncode(json), flush: true);
-    }
+    await _sideBySide(
+      cut.cells.entries,
+      (cell) => File('$projectRoot/${cell.key}').writeAsString(jsonEncode(cell.value), flush: true),
+    );
     await PubspecAssets.ensure(projectRoot, '${StreamingBuild.directory}/');
+  }
+
+  /// [work] on each of [items], some dozens at a time: an editor draws the
+  /// level meanwhile, and each wait for the disk is a wait for its next
+  /// frame, minutes for a big level's cells one after another.
+  static Future<void> _sideBySide<T>(Iterable<T> items, Future<Object?> Function(T item) work) async {
+    const most = 64;
+    final batch = <Future<Object?>>[];
+    for (final item in items) {
+      batch.add(work(item));
+      if (batch.length < most) continue;
+      await Future.wait(batch);
+      batch.clear();
+    }
+    await Future.wait(batch);
   }
 }

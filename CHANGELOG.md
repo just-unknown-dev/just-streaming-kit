@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Build Streaming writes a level's cells side by side. One after another, each wait for the disk was a wait for the next frame the editor drew: a 4 km city of 1,215 cells took four and a half minutes, nearly all of it waiting.
+
 ## 0.1.0-beta.1
 
 ### Added
