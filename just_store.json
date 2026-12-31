@@ -4,7 +4,7 @@
     "url": "https://justunknown.com"
   },
   "category": "kits",
-  "description": "Streaming for just_game_engine's big 3D levels: the editor's Build Streaming cuts a level into an always-loaded part and cells the game loads around the player, and a stats overlay of what is loaded. In 3-D: on Windows, macOS, Linux, Android and iOS (3-D does not run on the web).",
+  "description": "Streaming for just_game_engine's big 3D levels: the editor's Build Streaming cuts a level into an always-loaded part and cells the game loads around the player, and a stats overlay of what is loaded. In 3-D: on Windows, macOS, Linux, Android and iOS (not tried on the web yet).",
   "editor": {
     "editorOnlyLibraries": [
       "editor.dart",
